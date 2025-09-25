@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="logoheaderhover.png" type="image/x-icon">
+  <title>Instituto Dr. Facundo de Zuviría</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 2rem 1rem;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    header h1 img {
+      height: 3.5rem; /* mismo tamaño que el título */
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+    nav{
+      margin-top: 20px;
+      margin-bottom: -10px;
+    }
+    nav a{
+      margin: 20px;
+      color: rgb(5, 5, 5);
+      text-decoration: none;
+      background-color: #ffb703;
+      border-radius: 5px;
+      padding: 5px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    nav a:hover{
+      background-color: #fb8500;
+    }
+
+    main.container {
+       width:100%;
+      max-width:1000px;
+      margin: 1.8rem auto;
+      padding: 0 1rem 2.4rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px,1fr));
+      gap: 1.6rem;
+    }
+    @media (max-width: 768px) {
+    main.container {
+    grid-template-columns: 1fr; /* Una columna */
+  }
+}
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding:1.6rem;
+      border-radius:14px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.28);
+      transition: transform .35s, box-shadow .35s;
+      display:flex;
+      flex-direction:column;
+      gap:0.8rem;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow:0 20px 40px rgba(0,0,0,0.45); }
+    .card h2 { color:#ffb703; font-size:1.1rem; }
+    .card p { color:#e6e6e6; line-height:1.4; font-size:0.96rem; }
+    .card .btn { margin-top:auto; padding:0.7rem 1rem; border-radius:10px; border:none; cursor:pointer; font-weight:700; background:#ffb703; color:#000; }
+    .card .btn:hover { background:#fb8500; }
+
+    .card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #ffb703;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .card button {
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 12px;
+      background: #ffb703;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .card button:hover {
+      background: #fb8500;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    footer .social-icons {
+      margin-top: 1rem;
+    }
+
+    footer .social-icons a {
+      margin: 0 10px;
+      color: #ffb703;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer .social-icons a:hover {
+      color: #fb8500;
+    }
+
+    /* Animación fade in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botón flotante de WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 999;
+      transition: transform 0.3s;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background-color: #20b358;
+    }
+
+    /* Modal */
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;          /* 🔹 Evita que pegue contra los bordes en móvil */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+    z-index: 1000;
+}
+
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  .modal-content {
+    background: #1b263b;
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;       /* 🔹 Limita la altura al 80% del viewport */
+    overflow-y: auto;       /* 🔹 Activa el scroll vertical si el contenido se pasa */
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: slideIn 0.5s ease;
+}
+
+
+    @keyframes slideIn {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #ffb703;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .year {
+      margin-bottom: 1rem;
+    }
+
+    .year h3 {
+      margin-bottom: 0.5rem;
+      color: #fb8500;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .download-btn { margin-top: 1rem; padding: 0.8rem 1.2rem; border: none; border-radius: 12px; background: #06d6a0; color: #000; font-weight: bold; cursor: pointer; transition: background 0.3s ease; }
+    .download-btn:hover { background: #04b383; }
+
+    @keyframes fadeIn { from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);} }
+
+    /* Nav responsive */
+@media (max-width: 510px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 2px;
+  }
+}
+@media (max-width: 509px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 15px;
+  }
+}
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 30px;
+  }
+@media (max-width: 497px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 20px;
+  }
+}
+@media (max-width: 465px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 15px;
+  }
+}
+@media (max-width: 451px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 10px;
+  }
+}
+@media (max-width: 434px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 8px;
+  }
+}
+@media (max-width: 431px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 14px; /* opcional, para que no se rompa el layout */
+    margin-left: 5px;
+  }
+}
+@media (max-width: 421px) {
+  header h1{
+    font-size: 1.5rem;
+  }
+  header i{
+    font-size: 0.9rem;
+  }
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 13px; /* opcional, para que no se rompa el layout */
+    margin-left: 12px;
+  }
+}
+@media (max-width: 417px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 18px;
+  }
+}
+@media (max-width: 409px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 15px;
+  }
+}
+@media (max-width: 402px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 12px;
+  }
+}
+@media (max-width: 391px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 10px;
+  }
+}
+@media (max-width: 385px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 8px;
+  }
+}
+@media (max-width: 381px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 5px;
+  }
+}
+@media (max-width: 371px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 4px;
+  }
+}
+@media (max-width: 367px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 12px; /* opcional, para que no se rompa el layout */
+    margin-left: 3px;
+  }
+}
+@media (max-width: 365px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 11px; /* opcional, para que no se rompa el layout */
+    margin-left: 10px;
+  }
+}
+@media (max-width: 361px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 11px; /* opcional, para que no se rompa el layout */
+    margin-left: 8px;
+  }
+}
+@media (max-width: 355px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 11px; /* opcional, para que no se rompa el layout */
+    margin-left: 7px;
+  }
+}
+@media (max-width: 351px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 11px; /* opcional, para que no se rompa el layout */
+    margin-left: 5px;
+  }
+}
+@media (max-width: 345px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 11px; /* opcional, para que no se rompa el layout */
+    margin-left: 4px;
+  }
+}
+@media (max-width: 343px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 11px; /* opcional, para que no se rompa el layout */
+    margin-left: 3px;
+  }
+}
+@media (max-width: 339px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  nav a {
+    margin: 2px 0; /* menos espacio entre enlaces */
+    font-size: 10px; /* opcional, para que no se rompa el layout */
+    margin-left: 10px;
+  }
+}
+
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="logoheaderhover.png" alt="Logo">Instituto Dr. Facundo de Zuviría N°8037</h1>
+    <i>Formando profesionales en informática para el futuro</i>
+    <nav>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="https://ifzvirtual.com.ar/login/index.php" target="_blank">Plataforma Secundario</a>
+      <a href="https://distanciafacundodezuviria8037.com.ar/login/index.php" target="_blank">Plataforma Terciario</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card fade-in">
+      <h2>Tecnicatura Superior en Análisis de Sistemas (Presencial)</h2>
+      <p>Formación integral en programación, bases de datos, redes y gestión de proyectos. Ideal para insertarse en el mercado IT.</p>
+      <button onclick="abrirModal('sistemas')">Ver Plan de Estudios</button>
+    </div>
+    <div class="card fade-in">
+      <h2>Tecnicatura Superior en Análisis de Sistemas (Distancia)</h2>
+      <p>Te brindamos comodidad en tu formación integral en programación, bases de datos, redes y gestión de proyectos. Ahora podes cursar desde tu casa.</p>
+      <button onclick="abrirModal('sistemas')">Ver Plan de Estudios</button>
+    </div>
+
+    <div class="card fade-in">
+      <h2>Profesorado de Informática de Educación Secundaria</h2>
+      <p>Preparación pedagógica y técnica para enseñar informática en instituciones educativas, con enfoque en innovación y didáctica.</p>
+      <button onclick="abrirModal('profesorado')">Ver Plan de Estudios</button>
+    </div>
+    <div class="card fade-in">
+      <h2>Nivel Secundario: Bachiller en Informática</h2>
+      <p>Los estudiantes desarrollan habilidades en informática y robótica. La institucion cuenta con un convenio con la Cultural Britanica, por lo que los estudiantes a fin de año reciben un certificado que demuestra el grado de ingles de los alumnos.</p>
+      <button onclick="abrirModal('secundaria')">Ver Plan de Estudios</button>
+    </div>
+  </main>
+
+  <footer>
+    © 1983 -2025 Dr. Facundo de Zuviría - Todos los derechos reservados
+    <div class="social-icons">
+      <a href="https://www.instagram.com/instituto.zuviria/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/zuviria8037" target="_blank"><i class="fab fa-facebook"></i></a>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/3876308810" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button class="close-btn" onclick="cerrarModal()">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+      <button class="download-btn" onclick="descargarPDF()">Descargar PDF</button>
+    </div>
+  </div>
+
+  <script>
+  // Animaciones al hacer scroll
+  const cards = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+
+  // Variable global para saber qué carrera está activa
+  let carreraActual = null;
+
+  // Datos de ejemplo de planes de estudio
+  const planes = {
+    sistemas: {
+      titulo: "Tecnicatura Superior en Análisis de Sistemas",
+      años: [
+        { nombre: "1er Año", materias: ["Programación Lógica", "Matemática I", "Inglés Técnico I", "Informática I", "Filosofia I", "Programación I", "EDI I", "Matemática II","Inglés Técnico II", "Filosofía II", "Informática II", "Práctica Profesional I (Anual)"] },
+        { nombre: "2do Año", materias: ["Matemáticas III", "Ética I", "SIC I", "Programación II", "Informática III", "EDI II", "Ética II", "Informática Aplicada", "SIC II", "Sistemas Administrativos I", "Programación III", "Práctica Profesional II (Anual)"] },
+        { nombre: "3er Año", materias: ["Mátemática Aplicada I", "Sistemas Administrativos II", "Minicomputadoras", "Programación IV", "Matemática Aplicada II", "EDI III", "Técnicas de Programación", "Seminario", "Práctica Profesional III"] },
+      ]
+    },
+    profesorado: {
+      titulo: "Profesorado de Informática de Educación Secundaria",
+      años: [
+        { nombre: "1er Año", materias: ["Pedagogía", "Psicología Educacional", "Practica Docente I", "Didáctica General", "Contabilidad","Lectura y Escritura Académica", "E. de Matematicas Aplicada a la Informatica", "Herramientas Informáticas"] },
+        { nombre: "2do Año", materias: ["Didáctica de la Informática", "Sujetos de la Educacion Secundaria", "Práctica Docente II","Lenguajes de programación I", "Historia Argentina y Latinoamericana", "Sist.Tributario","Sociologia de la Ed.","TICs","Informática Aplicada a la Gestión"] },
+        { nombre: "3er Año", materias: ["Practica Docente III", "Inglés Técnico", "Sistema Operativo", "Lenguaje de Programación II", "Filosofía","Auditoría y Seguridad", "Robótica y Automatización", "Historia y Politica de la Educación Argentina","Integraicón Educativa en el Nivel Secundario", "Rec. Infromáticos Aplicados"] },
+        { nombre: "4to Año", materias: ["Redes y Comunicación de Datos","EDI", "Lenguajes de Programación III","Software Libre","Practica Docente IV", "Formación Ética y Ciudadana","ESI", "Problemática de la Enseñanza de la Informática"] }
+      ]
+    },
+    secundaria: {
+      titulo: "Profesorado de Informática de Educación Secundaria",
+      años: [
+        { nombre: "1er Año", materias: ["Biología","Ed. Artistica", "Ed. Física","Ed. Tecnológica","Física","Formación Ética y Ciudadana", "Geografía","Historia","Informática","Inglés","Lengua y Literatura","Matemática"] },
+        { nombre: "2do Año", materias: ["Biología","Ed. Artistica", "Ed. Física","Ed. Tecnológica","Química","Formación Ética y Ciudadana", "Geografía","Historia","Informática","Inglés","Lengua y Literatura","Matemática"] },
+        { nombre: "3er Año", materias: ["Aplicaciones para la Gestión de Oficinas I", "Biología","Diseño Multimedial","Ed. Artística","Ed. Física","Geografía","Historia","Inglés","Lengua y Literatura", "Matemática", "TIC"] },
+        { nombre: "4to Año", materias: ["Aplicaciones para la Gestión de Oficinas II", "Educación Física","Filosofía","Física","Geografía","Historia","Laboratorio Informático","Inglés","Lengua y Literatura", "Matemática","Programación Imperativa","Sistema de Procesamientos de Datos"] },
+        { nombre: "5to Año", materias: ["Economía","Educación Física","Formación Ética y Ciudadana","Inglés","Lengua y Literatura", "Matemática","Programación Orientada a Objetos","Proyecto Informático","Psicología", "Química","Sistema de Gestión de Base de Datos"] }
+
+      ]
+        
+    }
+  };
+
+  function abrirModal(carrera) {
+    const modal = document.getElementById("modal");
+    const title = document.getElementById("modal-title");
+    const body = document.getElementById("modal-body");
+
+    carreraActual = carrera; // Guardamos la carrera activa
+
+    const plan = planes[carrera];
+    title.textContent = plan.titulo;
+
+    body.innerHTML = "";
+    plan.años.forEach(año => {
+      const div = document.createElement("div");
+      div.classList.add("year");
+      div.innerHTML = `<h3>${año.nombre}</h3><ul>${año.materias.map(m => `<li>${m}</li>`).join("")}</ul>`;
+      body.appendChild(div);
+    });
+
+    modal.classList.add("active");
+  }
+
+  function cerrarModal() {
+    document.getElementById("modal").classList.remove("active");
+  }
+
+  async function descargarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    // Logo
+    const img = new Image();
+    img.src = 'logo-pdf.png';
+    img.onload = function () {
+      doc.addImage(img, 'PNG', 80, 10, 50, 20); // Logo centrado
+
+      // Título
+      doc.setFontSize(18);
+      doc.setTextColor(40, 40, 40);
+      doc.text(`Plan de Estudios - ${planes[carreraActual].titulo}`, 10, 50);
+
+      // Contenido
+      let y = 65;
+      doc.setFontSize(14);
+      doc.setTextColor(0, 102, 204);
+
+      planes[carreraActual].años.forEach(año => {
+        doc.text(año.nombre, 10, y);
+        y += 7;
+
+        doc.setFontSize(12);
+        doc.setTextColor(50);
+
+        año.materias.forEach(materia => {
+          doc.text(`- ${materia}`, 15, y);
+          y += 6;
+        });
+
+        y += 4; // Espacio entre años
+        doc.setFontSize(14);
+        doc.setTextColor(0, 102, 204);
+      });
+
+      // Pie institucional
+      doc.setFontSize(10);
+      doc.setTextColor(150);
+      doc.text("© 2025 Terciario Dr. Facundo de Zuviría", 10, 280);
+
+      doc.save(`${carreraActual}_plan_estudios.pdf`);
+    };
+  }
+</script>
+
+</body>
+</html>
